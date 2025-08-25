@@ -1,0 +1,317 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.3">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!doctype html&gt;</p>
+<p class="p1">&lt;html lang="zh-CN"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="utf-8" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;🎬 优化的任务三：学习与创作指南 (Scaffold)&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- Tailwind CSS（CDN） --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- React &amp; ReactDOM（CDN） --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- Babel Standalone（把下方 JSX 转译成浏览器可执行的 JS） --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script src="https://unpkg.com/@babel/standalone/babel.min.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* 打印优化 */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>@media print {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.print\\:hidden { display: none !important; }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.ring-1, .shadow-sm { box-shadow: none !important; }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>body { color: #000; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body class="bg-gray-50"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="root"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- 你的 React 组件（即 Canvas 里的那份） --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script type="text/babel"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const { useEffect, useMemo, useState } = React;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const STORAGE_KEY = "task3_optimized_scaffold_v1";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const defaultRow = () =&gt; ({ clip: "", reactions: "", values: "", notes: "" });</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const defaultData = {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>meta: { student: "", class: "", filmChoice: "哪吒之魔童降世", due: "第8周 · 9月8日（Monday B）下午4:00" },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>assignment: { movie: "哪吒之魔童降世", person: "" },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>nezha: {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>rows: [</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{ clip: "哪吒出生，被认定为“魔丸”（天命观/家庭氛围）", reactions: "村民恐惧；李靖犹豫；殷夫人坚持抚养", values: "天命观；孝道与亲情", notes: "这种命运与个人选择的冲突与当下青少年压力的关联？" },</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{ clip: "哪吒被村民排斥（社会对“异类”的态度）", reactions: "村民攻击；哪吒愤怒、孤立", values: "集体高于个人；社会排斥", notes: "" },</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{ clip: "哪吒与敖丙对抗（龙族/人族）", reactions: "敖丙内心挣扎；哪吒坚持自我", values: "善恶可转化；身份认同", notes: "" },</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{ clip: "哪吒牺牲自己保护陈塘关（危机时刻）", reactions: "哪吒自愿牺牲；李靖痛苦接受", values: "责任与担当；家国情怀", notes: "" },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>],</p>
+<p class="p1"><span class="Apple-converted-space">      </span>},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>changan: {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>rows: [</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{ clip: "盛唐繁华，李白在长安作诗（文化鼎盛）", reactions: "李白追求浪漫自由；高适努力求仕", values: "文化传承；理想与现实", notes: "艺术理想与现实的张力是否与你的抱负共鸣？" },</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{ clip: "李白仕途受挫（门阀体制与出身）", reactions: "李白不愿妥协；高适选择忍耐", values: "个人 vs 体制", notes: "" },</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{ clip: "安史之乱爆发，高适投身军旅（战乱）", reactions: "高适从文人转为将军", values: "家国情怀；忠义与担当", notes: "" },</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{ clip: "高适与李白友情（志趣不同的知己）", reactions: "李白浪漫；高适务实", values: "友情与知己", notes: "" },</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{ clip: "盛唐衰落（时代巨变）", reactions: "文人失落；士兵牺牲", values: "历史与民族记忆", notes: "" },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>],</p>
+<p class="p1"><span class="Apple-converted-space">      </span>},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>profile: { name: "", symbol: "", traits: "", backstory: "", appearance: "", appearanceExplain: "" },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>narrative: { outlineIntro: "", outlineMiddle: "", outlineEnd: "", targetWords: "1200-1500" },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>poster: { pose: "", tagline: "", style: "" },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>ai: { usageNotes: "" },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>reflection: { text: "" },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>submit: { storyDone: false, storyWordsOk: false, reflectionOk: false, posterDone: false, referencingOk: false, aiLogOk: false, filenamesOk: false },</p>
+<p class="p1"><span class="Apple-converted-space">    </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function Field({ label, children, hint }) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return (</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label className="mb-1 block text-sm font-medium text-gray-700"&gt;{label}&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{children}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{hint &amp;&amp; &lt;p className="mt-1 text-xs text-gray-500"&gt;{hint}&lt;/p&gt;}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function Input({ value, onChange, placeholder }) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return &lt;input value={value} onChange={e =&gt; onChange(e.target.value)} placeholder={placeholder} className="w-full rounded-xl border border-gray-200 p-3 outline-none focus:ring-2 focus:ring-indigo-500" /&gt;;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function Textarea({ value, onChange, placeholder, rows = 4 }) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return &lt;textarea value={value} onChange={e =&gt; onChange(e.target.value)} placeholder={placeholder} rows={rows} className="w-full rounded-xl border border-gray-200 p-3 outline-none focus:ring-2 focus:ring-indigo-500" /&gt;;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function Card({ title, children, accent = "indigo" }) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const ring = `ring-${accent}-200`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return (</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;section className={`rounded-2xl border border-gray-200 bg-white p-5 shadow-sm ring-1 ${ring}`}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h2 className="mb-3 text-xl font-semibold"&gt;{title}&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div className="space-y-4"&gt;{children}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/section&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function Toolbar({ data, setData, onReset }) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const json = React.useMemo(() =&gt; JSON.stringify(data, null, 2), [data]);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const save = () =&gt; { localStorage.setItem(STORAGE_KEY, json); alert("已保存到浏览器本地 ✅"); };</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const load = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const raw = localStorage.getItem(STORAGE_KEY);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (!raw) return alert("没有可读取的本地草稿");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>try { setData(JSON.parse(raw)); } catch { alert("读取失败：数据损坏"); }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>};</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const download = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const blob = new Blob([json], { type: "application/json" });</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const url = URL.createObjectURL(blob);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const a = document.createElement("a");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>a.href = url; a.download = "Task3_Scaffold.json"; a.click();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>URL.revokeObjectURL(url);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>};</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const upload = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const i = document.createElement("input");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>i.type = "file"; i.accept = ".json,application/json";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>i.onchange = async () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const f = i.files?.[0]; if (!f) return;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const text = await f.text();</p>
+<p class="p1"><span class="Apple-converted-space">          </span>try { setData(JSON.parse(text)); } catch { alert("导入失败：JSON 格式错误"); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p1"><span class="Apple-converted-space">        </span>i.click();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>};</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const copyJson = async () =&gt; { await navigator.clipboard.writeText(json); alert("已复制 JSON ✅"); };</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const printPage = () =&gt; window.print();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return (</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div className="sticky top-0 z-30 -mx-4 mb-4 border-b bg-white/80 px-4 py-3 backdrop-blur print:hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div className="flex flex-wrap items-center gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button onClick={save} className="rounded-xl bg-indigo-600 px-4 py-2 text-white shadow hover:bg-indigo-500"&gt;保存&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button onClick={load} className="rounded-xl border px-4 py-2 hover:bg-gray-50"&gt;读取&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button onClick={download} className="rounded-xl border px-4 py-2 hover:bg-gray-50"&gt;导出&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button onClick={upload} className="rounded-xl border px-4 py-2 hover:bg-gray-50"&gt;导入&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button onClick={copyJson} className="rounded-xl border px-4 py-2 hover:bg-gray-50"&gt;复制JSON&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button onClick={printPage} className="rounded-xl border px-4 py-2 hover:bg-gray-50"&gt;打印&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button onClick={onReset} className="ml-auto rounded-xl border border-red-300 px-4 py-2 text-red-600 hover:bg-red-50"&gt;清空&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function RowEditor({ row, onChange, onRemove }) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const update = (k, v) =&gt; onChange({ ...row, [k]: v });</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return (</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div className="grid grid-cols-1 gap-3 md:grid-cols-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;Textarea value={row.clip} onChange={(v) =&gt; update("clip", v)} placeholder="电影片段与背景" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;Textarea value={row.reactions} onChange={(v) =&gt; update("reactions", v)} placeholder="人物反应" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;Textarea value={row.values} onChange={(v) =&gt; update("values", v)} placeholder="体现的中国文化价值" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;Textarea value={row.notes} onChange={(v) =&gt; update("notes", v)} placeholder="我的记录/思考" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div className="mt-2 text-right"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;button onClick={onRemove} className="rounded-lg border border-red-200 px-3 py-1.5 text-sm text-red-600 hover:bg-red-50"&gt;删除行&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function FilmSheet({ data, setData }) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const add = () =&gt; setData({ ...data, rows: [...data.rows, defaultRow()] });</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const change = (i, row) =&gt; { const next = [...data.rows]; next[i] = row; setData({ ...data, rows: next }); };</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const remove = (i) =&gt; setData({ ...data, rows: data.rows.filter((_, idx) =&gt; idx !== i) });</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return (</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div className="space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{data.rows.map((r, i) =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;RowEditor key={i} row={r} onChange={(row) =&gt; change(i, row)} onRemove={() =&gt; remove(i)} /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>))}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button onClick={add} className="rounded-xl border px-4 py-2 hover:bg-gray-50"&gt;+ 添加一行&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function Prompt({ title, text }) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const copy = async () =&gt; { await navigator.clipboard.writeText(text); alert("已复制到剪贴板 ✅"); };</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return (</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div className="rounded-xl border p-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div className="flex items-center justify-between"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h4 className="font-medium"&gt;{title}&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button onClick={copy} className="rounded-lg border px-3 py-1.5 text-sm hover:bg-gray-50"&gt;复制&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;pre className="mt-2 whitespace-pre-wrap text-sm text-gray-700"&gt;{text}&lt;/pre&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function App() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const [data, setData] = useState(defaultData);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>useEffect(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const raw = localStorage.getItem(STORAGE_KEY);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (raw) { try { setData(JSON.parse(raw)); } catch {} }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}, []);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const reset = () =&gt; setData(defaultData);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const reflectionWords = useMemo(() =&gt; data.reflection.text.trim().split(/\s+/).filter(Boolean).length, [data.reflection.text]);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>return (</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div className="mx-auto max-w-6xl p-4 print:p-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;Toolbar data={data} setData={setData} onReset={reset} /&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;header className="mb-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h1 className="text-3xl font-bold"&gt;🎬 优化的任务三：学习与创作指南 (Scaffold)&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p className="text-gray-600"&gt;你的任务：为青少年文化杂志创作——受《哪吒之魔童降世》或《长安三万里》启发的原创角色与叙事；产出专题文章 + 宣传海报。&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p className="mt-1 text-sm text-rose-600"&gt;截止日期：{data.meta.due}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;Card title="基本信息"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div className="grid grid-cols-1 gap-4 md:grid-cols-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;Field label="学生姓名"&gt;&lt;Input value={data.meta.student} onChange={(v) =&gt; setData({ ...data, meta: { ...data.meta, student: v } })} placeholder="如：张三" /&gt;&lt;/Field&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;Field label="班级/组别（可选）"&gt;&lt;Input value={data.meta.class} onChange={(v) =&gt; setData({ ...data, meta: { ...data.meta, class: v } })} placeholder="如：9C 中文母语" /&gt;&lt;/Field&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;Field label="选择电影"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;select value={data.meta.filmChoice} onChange={(e) =&gt; setData({ ...data, meta: { ...data.meta, filmChoice: e.target.value } })} className="w-full rounded-xl border border-gray-200 p-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;option&gt;哪吒之魔童降世&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;option&gt;长安三万里&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/Field&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/Card&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div className="my-6 grid grid-cols-1 gap-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;Card title="第一部分：电影分析 · 人物分配" accent="blue"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;p className="text-sm text-gray-600"&gt;请选择一个人物，带着该人物的视角完成学习单。&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div className="grid grid-cols-1 gap-4 md:grid-cols-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;Field label="我选择的人物（哪吒篇/长安篇均可）"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;Input value={data.assignment.person} onChange={(v) =&gt; setData({ ...data, assignment: { ...data.assignment, person: v } })} placeholder="例：哪吒 / 李靖 / 殷夫人 / 敖丙 / 太乙真人 / 李白 / 高适" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/Field&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;Field label="我选择的影片"&gt;&lt;Input value={data.assignment.movie} onChange={(v) =&gt; setData({ ...data, assignment: { ...data.assignment, movie: v } })} placeholder="例：哪吒之魔童降世 / 长安三万里" /&gt;&lt;/Field&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/Card&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;Card title="《哪吒之魔童降世》学习单" accent="indigo"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;FilmSheet data={data.nezha} setData={(v) =&gt; setData({ ...data, nezha: v })} /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;p className="text-sm text-gray-600"&gt;提示：结合社会/家庭背景；比较不同人物反应；指出具体文化价值（天命观、孝道、责任、集体与个人、善恶转化、身份认同）；联系当代议题或个人经历。&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/Card&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;Card title="《长安三万里》学习单" accent="indigo"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;FilmSheet data={data.changan} setData={(v) =&gt; setData({ ...data, changan: v })} /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;p className="text-sm text-gray-600"&gt;提示：盛唐政治文化背景；理想与现实；友情与知己；家国情怀；文化传承；历史与民族记忆。&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/Card&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div className="my-6 grid grid-cols-1 gap-6 md:grid-cols-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;Card title="第二部分：创作与构思 · 角色档案" accent="emerald"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;Field label="姓名"&gt;&lt;Input value={data.profile.name} onChange={(v) =&gt; setData({ ...data, profile: { ...data.profile, name: v } })} /&gt;&lt;/Field&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;Field label="领域/象征意义"&gt;&lt;Input value={data.profile.symbol} onChange={(v) =&gt; setData({ ...data, profile: { ...data.profile, symbol: v } })} placeholder="如：风暴 / 被遗忘的声音 / 自由 / 忠诚" /&gt;&lt;/Field&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;Field label="性格"&gt;&lt;Textarea value={data.profile.traits} onChange={(v) =&gt; setData({ ...data, profile: { ...data.profile, traits: v } })} /&gt;&lt;/Field&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;Field label="背景故事（受所选电影主题影响）"&gt;&lt;Textarea value={data.profile.backstory} onChange={(v) =&gt; setData({ ...data, profile: { ...data.profile, backstory: v } })} /&gt;&lt;/Field&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;Field label="外貌与服饰描述"&gt;&lt;Textarea value={data.profile.appearance} onChange={(v) =&gt; setData({ ...data, profile: { ...data.profile, appearance: v } })} /&gt;&lt;/Field&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;Field label="阐释：外貌/服饰如何反映性格、力量与文化身份？"&gt;&lt;Textarea value={data.profile.appearanceExplain} onChange={(v) =&gt; setData({ ...data, profile: { ...data.profile, appearanceExplain: v } })} /&gt;&lt;/Field&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/Card&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;Card title="第二部分：创作与构思 · 叙事大纲" accent="emerald"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;Field label="开端（初始冲突/情境）"&gt;&lt;Textarea value={data.narrative.outlineIntro} onChange={(v) =&gt; setData({ ...data, narrative: { ...data.narrative, outlineIntro: v } })} /&gt;&lt;/Field&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;Field label="发展（挑战与挣扎：命运vs自由 / 理想vs现实；传统价值与个人表达互动）"&gt;&lt;Textarea value={data.narrative.outlineMiddle} onChange={(v) =&gt; setData({ ...data, narrative: { ...data.narrative, outlineMiddle: v } })} /&gt;&lt;/Field&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;Field label="结局（冲突解决；成长与反思）"&gt;&lt;Textarea value={data.narrative.outlineEnd} onChange={(v) =&gt; setData({ ...data, narrative: { ...data.narrative, outlineEnd: v } })} /&gt;&lt;/Field&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;Field label="目标字数"&gt;&lt;Input value={data.narrative.targetWords} onChange={(v) =&gt; setData({ ...data, narrative: { ...data.narrative, targetWords: v } })} /&gt;&lt;/Field&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/Card&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;Card title="第二部分：创作与构思 · 宣传海报" accent="amber"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;Field label="角色形象构思（姿势/表情/动作）"&gt;&lt;Textarea value={data.poster.pose} onChange={(v) =&gt; setData({ ...data, poster: { ...data.poster, pose: v } })} /&gt;&lt;/Field&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;Field label="宣传口号 (Tagline)"&gt;&lt;Input value={data.poster.tagline} onChange={(v) =&gt; setData({ ...data, poster: { ...data.poster, tagline: v } })} placeholder="一句抓住精髓的标语" /&gt;&lt;/Field&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;Field label="风格与布局（配色/字体/图像/文化符号）"&gt;&lt;Textarea value={data.poster.style} onChange={(v) =&gt; setData({ ...data, poster: { ...data.poster, style: v } })} /&gt;&lt;/Field&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/Card&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;Card title="第三部分：工具与反思 · AI 使用规范与引用" accent="rose"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p className="text-sm"&gt;本任务批准使用 AI，但必须按照学院的哈佛引用标准进行标注，并使用《AI Usage Documentation Template.docx》记录提示与输出。&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;Field label="AI 使用与改编记录（写下你如何使用/改写 AI 输出）"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;Textarea value={data.ai.usageNotes} onChange={(v) =&gt; setData({ ...data, ai: { ...data.ai, usageNotes: v } })} /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/Field&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div className="grid grid-cols-1 gap-3 md:grid-cols-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;Prompt title="情节总结（复制）" text={`请根据我的观影笔记，用300字总结【${data.meta.filmChoice}】的主要情节。`} /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;Prompt title="成长表格（复制）" text={`请用表格整理【${data.assignment.person||'我选择的人物'}】的成长：经历 → 冲突 → 选择 → 转变。`} /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;Prompt title="新角色档案（复制）" text={`我想创造一个受到【${data.assignment.person||'该人物'}】启发的新角色。请给出角色档案：名字、象征意义、性格、外貌、力量/才华、冲突、成长弧线。`} /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;Prompt title="三幕式大纲（复制）" text={`请写一个三幕式大纲（开端-发展-结局），展示新角色在“${data.meta.filmChoice==='哪吒之魔童降世'?'命运与自由':'理想与现实/家国情怀'}”主题下的经历与成长。`} /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/Card&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;Card title="第三部分：反思（300–500字）" accent="rose"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p className="text-sm text-gray-600"&gt;请回答：灵感来源？探讨的中国文化价值？与当代/个人的联系？如何使用并改编 AI？&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;Textarea value={data.reflection.text} onChange={(v) =&gt; setData({ ...data, reflection: { text: v } })} rows={8} /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p className={`text-xs ${ (data.reflection.text.trim().split(/\s+/).filter(Boolean).length&lt;300 || data.reflection.text.trim().split(/\s+/).filter(Boolean).length&gt;500) ? 'text-rose-600':'text-gray-500'}`}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>当前字数（估算）：{data.reflection.text.trim().split(/\s+/).filter(Boolean).length} 字（目标：300–500）</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/Card&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;Card title="最终提交清单（勾选自检）" accent="slate"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div className="grid grid-cols-1 gap-2 md:grid-cols-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>{[</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ k: 'storyDone', label: '组件一：角色档案与叙事文件（Word/PDF）已完成' },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ k: 'storyWordsOk', label: '叙事文稿 1200–1500 字' },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ k: 'reflectionOk', label: '创作反思 300–500 字' },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ k: 'posterDone', label: '组件二：宣传海报（JPG/PNG）已完成' },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ k: 'referencingOk', label: '所有来源（含 AI）已按哈佛格式引用' },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ k: 'aiLogOk', label: '已附上 AI 使用记录文件' },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ k: 'filenamesOk', label: '文件命名正确并上传 OneDrive' },</p>
+<p class="p1"><span class="Apple-converted-space">              </span>].map((item) =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;label key={item.k} className="flex items-center gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;input</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>type="checkbox"</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>checked={data.submit[item.k]}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>onChange={(e) =&gt; setData({ ...data, submit: { ...data.submit, [item.k]: e.target.checked } })}</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;span className="text-sm"&gt;{item.label}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>))}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/Card&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;footer className="my-10 text-center text-xs text-gray-500 print:hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p&gt;本页面支持：保存/读取、导入/导出 JSON、打印。建议在提交前点击“导出”保存一份备份。&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/footer&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const root = ReactDOM.createRoot(document.getElementById('root'));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>root.render(&lt;App /&gt;);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
